@@ -64,27 +64,31 @@ export function WaitlistForm({ isOpen, onClose }: WaitlistFormProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="overflow-hidden border-white/10 bg-[#11171c]/95 text-white shadow-[0_24px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl sm:max-w-[460px]">
+        <div
+          className="absolute inset-x-0 top-0 h-px"
+          style={{ background: "linear-gradient(90deg, transparent, rgba(212, 127, 83, 0.42), transparent)" }}
+        />
         <DialogHeader>
-          <DialogTitle className="text-2xl font-bold text-center text-foreground">Join the Waitlist</DialogTitle>
-          <DialogDescription className="text-center text-muted-foreground">
-            Be the first to know when MyIBDCompass launches in January 2026
+          <DialogTitle className="text-center text-2xl font-bold text-white">Join the Waitlist</DialogTitle>
+          <DialogDescription className="text-center text-slate-400">
+            Get launch updates and early access news for MyIBDCompass.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-6 pt-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name" className="text-slate-200">Name</Label>
             <Input
               id="name"
               placeholder="Enter your name"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               required
-              className="w-full"
+              className="w-full border-white/10 bg-white/5 text-white placeholder:text-slate-500"
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email" className="text-slate-200">Email</Label>
             <Input
               id="email"
               type="email"
@@ -92,16 +96,16 @@ export function WaitlistForm({ isOpen, onClose }: WaitlistFormProps) {
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               required
-              className="w-full"
+              className="w-full border-white/10 bg-white/5 text-white placeholder:text-slate-500"
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="role">Role</Label>
+            <Label htmlFor="role" className="text-slate-200">Role</Label>
             <Select value={formData.role} onValueChange={(value) => setFormData({ ...formData, role: value })} required>
-              <SelectTrigger id="role" className="w-full">
+              <SelectTrigger id="role" className="w-full border-white/10 bg-white/5 text-white">
                 <SelectValue placeholder="Select your role" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="border-white/10 bg-slate-900 text-white">
                 <SelectItem value="patient">Patient</SelectItem>
                 <SelectItem value="clinician">Clinician</SelectItem>
                 <SelectItem value="sponsor">Sponsor</SelectItem>
@@ -109,12 +113,12 @@ export function WaitlistForm({ isOpen, onClose }: WaitlistFormProps) {
             </Select>
           </div>
           {status === "error" && (
-            <div className="rounded-lg bg-red-50 p-3 text-sm text-red-500 mb-4">
+            <div className="mb-4 rounded-2xl border border-red-400/20 bg-red-500/10 p-3 text-sm text-red-200">
               {errorMessage || "Something went wrong. Please try again."}
             </div>
           )}
           {status === "success" && (
-            <div className="rounded-lg bg-green-50 p-3 text-sm text-green-600 mb-4">
+            <div className="mb-4 rounded-2xl border border-emerald-400/20 bg-emerald-500/10 p-3 text-sm text-emerald-200">
               Thanks for joining! We'll keep you updated about the launch.
             </div>
           )}
@@ -122,9 +126,9 @@ export function WaitlistForm({ isOpen, onClose }: WaitlistFormProps) {
             type="submit" 
             className={`w-full transition-all duration-200 ${
               status === "success" 
-                ? "bg-green-600 hover:bg-green-700" 
-                : "bg-accent hover:bg-accent/90"
-            } text-white`}
+                ? "bg-emerald-500 hover:bg-emerald-400 text-white" 
+                : "!border !border-[#ddb18f]/35 !bg-[#d47f53] !text-[#1f120a] !shadow-[0_10px_24px_rgba(212,127,83,0.16)] hover:!bg-[#df9369]"
+            }`}
             disabled={status === "submitting" || status === "success"}
           >
             {status === "submitting" ? (

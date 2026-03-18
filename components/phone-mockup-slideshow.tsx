@@ -8,7 +8,7 @@ export function PhoneMockupSlideshow() {
         <img
           src="/app-screens/HeroDesigne.png"
           alt="MyIBD Compass app interface showing wellness score, symptom tracking, and meal planning"
-          className="w-full h-auto drop-shadow-xl sm:drop-shadow-2xl"
+          className="h-auto w-full rounded-[34px] drop-shadow-xl sm:drop-shadow-2xl"
         />
         
         {/* Ambient glow effect */}
