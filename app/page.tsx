@@ -331,28 +331,29 @@ export default function LandingPage() {
         </section>
 
         <section id="supporters" className="py-20 md:py-32">
-          <SectionHeading
-            label="Our supporters"
-            title="Supported by McGill Dobson and OMSA."
-            description="Only the supporters you requested remain on the page."
-          />
+          <p className="text-sm font-medium tracking-[0.18em] text-slate-400 uppercase">
+            Supported by McGill Dobson and OMSA.
+          </p>
 
-          <div className="mt-14 grid items-center gap-8 border-y border-white/8 py-10 md:grid-cols-2">
-            <div className="text-center md:text-left">
-              <div className="text-sm text-slate-500">Supporter</div>
-              <div className="mt-3 text-3xl font-semibold text-white">McGill Dobson</div>
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="flex min-h-[180px] items-center justify-center rounded-[28px] border border-slate-500 bg-white px-8 py-8">
+              <Image
+                src="/supporters/Dobsonlogo.png"
+                alt="McGill Dobson Centre logo"
+                width={646}
+                height={199}
+                className="h-auto w-full max-w-[260px] object-contain"
+              />
             </div>
 
-            <div className="flex justify-center md:justify-end">
-              <div className="rounded-[24px] bg-white px-6 py-4">
+            <div className="flex min-h-[180px] items-center justify-center rounded-[28px] border border-slate-500 bg-white px-8 py-8">
                 <Image
                   src="/supporters/omsa.png"
                   alt="OMSA"
-                  width={1256}
-                  height={1160}
-                  className="h-16 w-auto object-contain"
+                  width={3402}
+                  height={1624}
+                  className="h-auto w-full max-w-[260px] object-contain"
                 />
-              </div>
             </div>
           </div>
         </section>
