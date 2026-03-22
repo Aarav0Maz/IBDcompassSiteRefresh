@@ -14,10 +14,10 @@ const ibdData = [
 ]
 
 const COLORS = {
-  IBD: "#4285F4",
-  CD: "#F4A742",
-  UC: "#A4A4A4",
-  IBDU: "#FFCC00",
+  IBD: "#645BFF",
+  CD: "#FF7A7A",
+  UC: "#9FD4FF",
+  IBDU: "#FFCA57",
 } as const
 
 const chartConfig = {
@@ -47,39 +47,39 @@ export function IBDPrevalenceChart() {
         <p className="text-sm text-slate-500">Study-based view</p>
       </div>
 
-      <div className="mt-8 rounded-[28px] border border-white/8 bg-black/10 p-4">
+      <div className="mt-8 rounded-[28px] border border-white/8 bg-[rgba(255,255,255,0.03)] p-4">
         <ChartContainer config={chartConfig} className="h-[350px] w-full aspect-auto">
           <BarChart data={ibdData} margin={{ top: 20, right: 30, left: 12, bottom: 20 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
             <XAxis
               dataKey="age"
-              stroke="#888"
-              tick={{ fill: "#888", fontSize: 12 }}
+              stroke="#7f8aa3"
+              tick={{ fill: "#93a0bc", fontSize: 12 }}
               axisLine={{ stroke: "rgba(255,255,255,0.2)" }}
               label={{
                 value: "Age Group (Years)",
                 position: "bottom",
                 offset: 5,
-                fill: "#888",
+                fill: "#93a0bc",
                 fontSize: 12,
               }}
             />
             <YAxis
-              stroke="#888"
-              tick={{ fill: "#888", fontSize: 12 }}
+              stroke="#7f8aa3"
+              tick={{ fill: "#93a0bc", fontSize: 12 }}
               axisLine={{ stroke: "rgba(255,255,255,0.2)" }}
               label={{
                 value: "Patients (n)",
                 angle: -90,
                 position: "insideLeft",
-                fill: "#888",
+                fill: "#93a0bc",
                 fontSize: 12,
               }}
             />
             <ChartTooltip content={<ChartTooltipContent />} cursor={{ fill: "rgba(255,255,255,0.05)" }} />
             <Legend
               wrapperStyle={{ paddingTop: "20px" }}
-              formatter={(value) => <span style={{ color: "#ccc", fontSize: "12px" }}>{value}</span>}
+              formatter={(value) => <span style={{ color: "#d6ddf5", fontSize: "12px" }}>{value}</span>}
             />
             <Bar dataKey="IBD" fill={COLORS.IBD} name="IBD" radius={[2, 2, 0, 0]} />
             <Bar dataKey="CD" fill={COLORS.CD} name="Crohn's Disease" radius={[2, 2, 0, 0]} />

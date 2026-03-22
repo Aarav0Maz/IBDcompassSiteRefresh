@@ -7,38 +7,46 @@ import { IBDPrevalenceChart } from "@/components/ibd-prevalence-chart"
 import { SiteFooter } from "@/components/site-footer"
 import { WaitlistForm } from "@/components/waitlist-form"
 import { WorkflowShowcase, type WorkflowStep } from "@/components/workflow-showcase"
-import { ArrowRight, BookOpen, Menu, X } from "lucide-react"
+import { ArrowRight, BookOpen, CalendarRange, ChartSpline, ChevronRight, Menu, ShieldCheck, Stethoscope, X } from "lucide-react"
 
 const navItems = [
-  { label: "Problem", href: "#problem" },
-  { label: "Research", href: "#research" },
-  { label: "Approach", href: "#approach" },
+  { label: "Platform", href: "#platform" },
+  { label: "Workflow", href: "#workflow" },
+  { label: "Evidence", href: "#evidence" },
   { label: "Supporters", href: "#supporters" },
   { label: "FAQ", href: "#faq" },
-  { label: "Install", href: "#install" },
 ]
 
-const approachItems = [
+const platformCards = [
   {
-    title: "Track with less noise",
-    description: "A calm daily workflow for symptoms, meals, and energy without turning the app into another source of stress.",
+    title: "Daily capture",
+    description: "Meals, symptoms, and notes are logged in one flow that feels quick enough to keep using.",
+    eyebrow: "01",
   },
   {
-    title: "See patterns clearly",
-    description: "Entries build into readable trends so food reactions and flare signals become easier to understand over time.",
+    title: "Pattern review",
+    description: "Trend lines and wellness summaries make change visible before the next appointment arrives.",
+    eyebrow: "02",
   },
   {
-    title: "Bring better context to care",
-    description: "The goal is a cleaner record for patients and clinicians, especially between appointments when memory starts to fail.",
+    title: "Visit prep",
+    description: "A cleaner record gives patients and clinicians more context than memory alone can provide.",
+    eyebrow: "03",
   },
+]
+
+const signalItems = [
+  { label: "Built for", value: "Crohn's and ulcerative colitis" },
+  { label: "Focus", value: "Symptoms, meals, and clearer trends" },
+  { label: "Experience", value: "Calm tracking for clinical context" },
 ]
 
 const workflowSteps: WorkflowStep[] = [
   {
     label: "Home dashboard",
-    title: "See the day in one place",
+    title: "Start from one calm command center",
     description:
-      "Start from a home screen that brings meals, symptoms, and recent insights together so the next action is always obvious.",
+      "The app opens with meals, symptom status, and the latest signals together so the next action stays obvious instead of hidden behind tabs.",
     imageSrc: "/app-screens/home-dashboard.png",
     imageAlt: "Home dashboard screen",
     imageWidth: 634,
@@ -47,9 +55,9 @@ const workflowSteps: WorkflowStep[] = [
   },
   {
     label: "Meal planner",
-    title: "Log meals without friction",
+    title: "Log food without slowing the day down",
     description:
-      "Track what you ate, organize entries by meal, and build a food record that is actually usable when symptoms change.",
+      "Meal tracking is organized by routine and made lightweight enough for repeated daily use, which matters more than any flashy analytics panel.",
     imageSrc: "/app-screens/meal-planner.png",
     imageAlt: "Meal planner screen",
     imageWidth: 634,
@@ -58,9 +66,9 @@ const workflowSteps: WorkflowStep[] = [
   },
   {
     label: "Symptom tracker",
-    title: "Capture symptoms with context",
+    title: "Capture symptoms with better clinical memory",
     description:
-      "Record bowel movements, notes, and possible triggers in a structured flow so symptom history is more complete and less guess-based.",
+      "Structured symptom logging reduces the guesswork that usually shows up when patients try to reconstruct the week from memory during a visit.",
     imageSrc: "/app-screens/symptom-tracker.png",
     imageAlt: "Symptom tracker screen",
     imageWidth: 634,
@@ -69,9 +77,9 @@ const workflowSteps: WorkflowStep[] = [
   },
   {
     label: "Insights",
-    title: "Review patterns clearly over time",
+    title: "Turn daily entries into readable patterns",
     description:
-      "Turn daily entries into trend lines and scores that make it easier to spot what is improving, what is drifting, and what deserves attention.",
+      "Insights views bring symptom trends and wellness scoring together so changes feel interpretable, not buried in raw logs.",
     imageSrc: "/app-screens/insights.png",
     imageAlt: "Insights screen",
     imageWidth: 634,
@@ -80,42 +88,49 @@ const workflowSteps: WorkflowStep[] = [
   },
 ]
 
-const faqItems = [
+const evidenceItems = [
   {
-    question: "Who is this for?",
-    answer:
-      "MyIBDCompass is for people living with Crohn's disease or ulcerative colitis who want a more reliable way to monitor symptoms and nutrition between appointments.",
+    icon: BookOpen,
+    title: "Research-informed",
+    description: "The product direction is grounded in review work on diet, IBD management, and the day-to-day gaps patients still face.",
   },
   {
-    question: "Is this replacing medical care?",
-    answer:
-      "No. The product is meant to support self-monitoring and better conversations with clinicians, not replace diagnosis or treatment.",
+    icon: ShieldCheck,
+    title: "Focused scope",
+    description: "The app is framed as a support tool for tracking and care conversations, not as a replacement for clinicians or treatment plans.",
   },
   {
-    question: "Why focus on symptoms and food first?",
-    answer:
-      "Those two areas are highly personal, difficult to remember accurately, and often where patients need the most day-to-day clarity.",
-  },
-  {
-    question: "When can I get access?",
-    answer:
-      "You can join the waitlist now and receive launch updates as the product moves toward release.",
+    icon: Stethoscope,
+    title: "Practical output",
+    description: "The value is not more data. It is better context for pattern recognition and better conversations between appointments.",
   },
 ]
 
-const installItems = [
+const faqItems = [
   {
-    title: "iPhone",
-    description: "Built for quick daily check-ins and clean weekly review.",
+    question: "Who is MyIBDCompass for?",
+    answer:
+      "It is designed for people living with Crohn's disease or ulcerative colitis who want a cleaner way to track symptoms, meals, and day-to-day changes.",
   },
   {
-    title: "Android",
-    description: "Designed to offer the same calm, consistent workflow on mobile.",
+    question: "Is this replacing a doctor or dietitian?",
+    answer:
+      "No. It supports self-monitoring and visit preparation, but diagnosis, treatment decisions, and medical advice still belong with qualified clinicians.",
+  },
+  {
+    question: "Why is the product focused on a few workflows instead of many features?",
+    answer:
+      "A tighter workflow is more useful for adherence. The goal is to reduce noise so logging and review stay sustainable over time.",
+  },
+  {
+    question: "How do people get access?",
+    answer:
+      "The site directs interested patients, clinicians, and supporters to a waitlist for launch updates and early access information.",
   },
 ]
 
 function AccentText({ children }: { children: ReactNode }) {
-  return <span className="neon-accent">{children}</span>
+  return <span className="hero-accent">{children}</span>
 }
 
 function SectionHeading({
@@ -129,8 +144,8 @@ function SectionHeading({
 }) {
   return (
     <div className="space-y-5">
-      <div className="eyebrow-label">{label}</div>
-      <h2 className="max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-5xl">{title}</h2>
+      <div className="section-kicker">{label}</div>
+      <h2 className="max-w-3xl text-4xl font-semibold tracking-tight text-white md:text-5xl">{title}</h2>
       <p className="max-w-2xl text-base leading-8 text-slate-300 md:text-lg">{description}</p>
     </div>
   )
@@ -141,14 +156,20 @@ export default function LandingPage() {
   const [isWaitlistOpen, setIsWaitlistOpen] = useState(false)
 
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-50 border-b border-white/8 bg-background/88 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 md:px-6">
-          <a href="#problem" className="flex items-center gap-3 text-white">
-            <span className="accent-dot h-2.5 w-2.5 rounded-full" />
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="site-shell">
+        <div className="site-grid" />
+        <div className="site-glow site-glow-primary" />
+        <div className="site-glow site-glow-secondary" />
+      </div>
+
+      <header className="sticky top-0 z-50 border-b border-white/8 bg-[rgba(6,10,20,0.78)] backdrop-blur-2xl">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 md:px-6">
+          <a href="#top" className="flex items-center gap-3 text-white">
+            <Image src="/Logo.png" alt="MyIBDCompass logo" width={44} height={43} className="h-auto w-11 shrink-0" priority />
             <div>
-              <div className="text-lg font-semibold tracking-tight">MyIBDCompass</div>
-              <div className="text-xs text-slate-500">IBD tracking with more clarity</div>
+              <div className="text-base font-semibold tracking-[0.02em]">MyIBDCompass</div>
+              <div className="text-xs text-slate-400">A clearer IBD tracking workflow</div>
             </div>
           </a>
 
@@ -163,13 +184,13 @@ export default function LandingPage() {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsWaitlistOpen(true)}
-              className="accent-button hidden rounded-full px-5 py-2.5 text-sm font-medium transition lg:inline-flex"
+              className="brand-button hidden rounded-full px-5 py-2.5 text-sm font-medium transition lg:inline-flex"
             >
               Join waitlist
             </button>
             <button
               onClick={() => setMobileMenuOpen((open) => !open)}
-              className="accent-outline inline-flex rounded-full p-2 transition md:hidden"
+              className="brand-outline inline-flex rounded-full p-2.5 text-slate-100 transition md:hidden"
               aria-label="Toggle navigation"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -179,7 +200,7 @@ export default function LandingPage() {
 
         {mobileMenuOpen && (
           <div className="border-t border-white/8 px-4 py-5 md:hidden">
-            <nav className="mx-auto flex max-w-6xl flex-col gap-4">
+            <nav className="mx-auto flex max-w-7xl flex-col gap-4">
               {navItems.map((item) => (
                 <a
                   key={item.href}
@@ -195,7 +216,7 @@ export default function LandingPage() {
                   setMobileMenuOpen(false)
                   setIsWaitlistOpen(true)
                 }}
-                className="accent-button mt-2 rounded-full px-5 py-3 text-sm font-medium transition"
+                className="brand-button mt-2 rounded-full px-5 py-3 text-sm font-medium transition"
               >
                 Join waitlist
               </button>
@@ -204,176 +225,232 @@ export default function LandingPage() {
         )}
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 md:px-6">
-        <section id="problem" className="grid gap-16 py-20 md:py-32 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
+      <main id="top" className="relative mx-auto max-w-7xl px-4 pb-24 md:px-6 md:pb-32">
+        <section className="grid gap-10 py-12 md:py-16 xl:grid-cols-[1.02fr_0.98fr] xl:items-center">
           <div className="space-y-8">
-            <SectionHeading
-              label="Problem statement"
-              title={
-                <>
-                  Care that continues <AccentText>between appointments</AccentText>.
-                </>
-              }
-              description="Turn daily symptoms, meals, and patterns into clear insights you and your doctor can actually use."
-            />
+            <div className="section-kicker">Built for life between appointments</div>
+
+            <div className="space-y-6">
+              <h1 className="max-w-4xl text-4xl font-semibold tracking-[-0.04em] text-white sm:text-5xl md:text-6xl xl:text-[4.15rem]">
+                An easier, clearer way to track <AccentText>life with IBD</AccentText>.
+              </h1>
+              <p className="max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
+                MyIBDCompass brings meals, symptoms, and daily changes into one calm workflow that feels lighter to use
+                and easier to understand.
+              </p>
+            </div>
 
             <div className="flex flex-col gap-4 sm:flex-row">
               <button
                 onClick={() => setIsWaitlistOpen(true)}
-                className="accent-button inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition"
+                className="brand-button inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition"
               >
-                Get started today
+                Join waitlist
                 <ArrowRight className="h-4 w-4" />
               </button>
               <a
-                href="#research"
-                className="accent-outline inline-flex items-center justify-center rounded-full px-6 py-3.5 text-sm font-medium transition"
+                href="#workflow"
+                className="brand-outline inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition"
               >
-                Read our research
+                View product workflow
+                <ChevronRight className="h-4 w-4" />
               </a>
             </div>
 
-            <p className="max-w-xl text-sm leading-7 text-slate-400">
-              Built for a calmer daily routine, not another busy health dashboard.
-            </p>
           </div>
 
-          <div className="surface-panel p-4 md:p-6">
-            <div className="rounded-[28px] border border-white/8 bg-black/10 p-4 md:p-5">
-              <Image
-                src="/app-screens/happylady.png"
-                alt="MyIBDCompass app dashboard"
-                width={1294}
-                height={634}
-                priority
-                className="mx-auto h-auto w-full rounded-[28px]"
-              />
+          <div className="hero-panel">
+            <div className="hero-panel-top">
+              <div>
+                <div className="text-sm uppercase tracking-[0.22em] text-slate-400">Live product preview</div>
+                <div className="mt-2 text-2xl font-semibold text-white">Mobile workflow built for clarity</div>
+              </div>
+              <div className="status-pill">
+                <span className="status-dot" />
+                Calm and focused
+              </div>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-[0.64fr_1.36fr]">
+              <div className="space-y-3">
+                {signalItems.map((item) => (
+                  <div key={item.label} className="signal-card">
+                    <div className="text-xs uppercase tracking-[0.22em] text-slate-500">{item.label}</div>
+                    <div className="mt-2 text-[1.05rem] font-medium leading-7 text-slate-100">{item.value}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="showcase-frame">
+                <div className="showcase-phone">
+                  <Image
+                    src="/app-screens/home-dashboard.png"
+                    alt="MyIBDCompass home dashboard preview"
+                    width={634}
+                    height={1294}
+                    className="h-auto w-full rounded-[2rem]"
+                    priority
+                  />
+                </div>
+
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="grid gap-14 py-20 md:py-32 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-          <div className="space-y-8">
+        <section id="platform" className="grid gap-12 py-20 md:py-28 lg:grid-cols-[0.72fr_1.28fr]">
+          <SectionHeading
+            label="Platform design"
+            title={
+              <>
+                Structured like a <AccentText>product system</AccentText>, not a generic health landing page.
+              </>
+            }
+            description="The page now reflects what the app should feel like: restrained, readable, and centered on a few high-value workflows."
+          />
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {platformCards.map((item) => (
+              <article key={item.title} className="feature-panel">
+                <div className="feature-index">{item.eyebrow}</div>
+                <h3 className="mt-8 text-2xl font-semibold text-white">{item.title}</h3>
+                <p className="mt-4 text-base leading-8 text-slate-300">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="grid gap-16 py-20 md:py-28 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+          <div className="story-panel">
             <SectionHeading
-              label="What is IBD?"
+              label="Why it matters"
               title={
                 <>
-                  A chronic condition with <AccentText>patterns</AccentText> that are easy to miss in real life.
+                  IBD care is lived in the gaps <AccentText>between visits</AccentText>.
                 </>
               }
-              description="Crohn's disease and ulcerative colitis can shape how people eat, rest, work, and recover. The difficult part is not just the condition itself. It is the uncertainty between good days, bad days, and everything in between."
+              description="Crohn's disease and ulcerative colitis affect food, energy, symptoms, and routines every day. What usually gets lost is the context connecting those changes over time."
             />
+
+            <div className="mt-8 space-y-4">
+              <div className="info-row">
+                <CalendarRange className="h-5 w-5 text-[var(--accent-primary)]" />
+                Better recall when symptoms need to be discussed clearly at the next appointment.
+              </div>
+              <div className="info-row">
+                <ChartSpline className="h-5 w-5 text-[var(--accent-coral)]" />
+                Cleaner signal detection when food reactions or flare patterns are hard to spot manually.
+              </div>
+              <div className="info-row">
+                <ShieldCheck className="h-5 w-5 text-[var(--accent-amber)]" />
+                A calmer daily routine that avoids the clutter of oversized wellness dashboards.
+              </div>
+            </div>
           </div>
 
           <IBDPrevalenceChart />
         </section>
 
-        <section id="research" className="py-20 md:py-32">
-          <div className="surface-panel p-8 md:p-12">
+        <section id="evidence" className="py-20 md:py-28">
+          <div className="evidence-panel">
             <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr]">
               <div className="space-y-6">
                 <SectionHeading
-                  label="Our study and research"
+                  label="Evidence and positioning"
                   title={
                     <>
-                      Grounded in <AccentText>real review work</AccentText>.
+                      The product direction is <AccentText>research-aware</AccentText> and intentionally narrow.
                     </>
                   }
-                  description="The product direction is informed by research into how diet is being used in inflammatory bowel disease and where patients still need clearer day-to-day support."
+                  description="This keeps the message credible: a support tool for tracking, reflection, and better care conversations."
                 />
 
                 <a
                   href="https://pubmed.ncbi.nlm.nih.gov/39056556/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="accent-outline inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition"
+                  className="brand-outline inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition"
                 >
                   <BookOpen className="h-4 w-4" />
                   Read the review
                 </a>
               </div>
 
-              <div className="space-y-6 border-t border-white/8 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-                <p className="text-base leading-8 text-slate-300">
-                  Our study work helps shape a product that is practical, evidence-aware, and focused on translating daily life into something more useful for care.
-                </p>
-                <p className="text-base leading-8 text-slate-300">
-                  Instead of generic wellness messaging, the goal is a better system for symptoms, food patterns, and clinical context.
-                </p>
-                <p className="text-base leading-8 text-slate-300">
-                  That is the bridge between research and product design that MyIBDCompass is trying to build.
-                </p>
+              <div className="grid gap-4">
+                {evidenceItems.map((item) => {
+                  const Icon = item.icon
+
+                  return (
+                    <article key={item.title} className="evidence-card">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
+                        <Icon className="h-5 w-5 text-[var(--accent-primary)]" />
+                      </div>
+                      <div className="space-y-2">
+                        <h3 className="text-xl font-semibold text-white">{item.title}</h3>
+                        <p className="text-base leading-8 text-slate-300">{item.description}</p>
+                      </div>
+                    </article>
+                  )
+                })}
               </div>
             </div>
           </div>
         </section>
 
-        <section id="approach" className="py-20 md:py-32">
-          <SectionHeading
-            label="Our approach"
-            title={
-              <>
-                Simple, focused, and built to feel <AccentText>calm</AccentText>.
-              </>
-            }
-            description="The experience is intentionally restrained so the product feels supportive instead of overwhelming."
-          />
-
-          <div className="mt-14 grid gap-10 md:grid-cols-3">
-            {approachItems.map((item, index) => (
-              <div key={item.title} className="space-y-5 border-t border-white/10 pt-6">
-                <div className="text-sm text-slate-500">0{index + 1}</div>
-                <h3 className="text-2xl font-semibold text-white">{item.title}</h3>
-                <p className="text-base leading-8 text-slate-300">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="supporters" className="py-20 md:py-32">
-          <p className="text-sm font-medium tracking-[0.18em] text-slate-400 uppercase">
-            Supported by McGill Dobson and OMSA.
-          </p>
-
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="flex min-h-[180px] items-center justify-center rounded-[28px] border border-slate-500 bg-white px-8 py-8">
-              <Image
-                src="/supporters/Dobsonlogo.png"
-                alt="McGill Dobson Centre logo"
-                width={646}
-                height={199}
-                className="h-auto w-full max-w-[260px] object-contain"
-              />
-            </div>
-
-            <div className="flex min-h-[180px] items-center justify-center rounded-[28px] border border-slate-500 bg-white px-8 py-8">
-                <Image
-                  src="/supporters/omsa.png"
-                  alt="OMSA"
-                  width={3402}
-                  height={1624}
-                  className="h-auto w-full max-w-[260px] object-contain"
-                />
-            </div>
-          </div>
-        </section>
-
-        <section id="how" className="py-20 md:py-32">
+        <section id="workflow" className="py-20 md:py-28">
           <WorkflowShowcase steps={workflowSteps} onJoinWaitlist={() => setIsWaitlistOpen(true)} />
         </section>
 
-        <section id="faq" className="py-20 md:py-32">
+        <section id="supporters" className="py-20 md:py-28">
+          <div className="support-panel">
+            <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+              <div className="space-y-6">
+                <div className="section-kicker">Supporters and momentum</div>
+                <h2 className="max-w-2xl text-4xl font-semibold tracking-tight text-white md:text-5xl">
+                  Backed by organizations that support early-stage health innovation.
+                </h2>
+                <p className="max-w-xl text-base leading-8 text-slate-300 md:text-lg">
+                  The site keeps the app's dark visual identity, but with more restraint, spacing, and a calmer
+                  presentation.
+                </p>
+              </div>
+
+              <div className="grid gap-5 md:grid-cols-[0.9fr_1.1fr]">
+                <div className="logo-card">
+                  <Image
+                    src="/supporters/Dobsonlogo.png"
+                    alt="McGill Dobson Centre logo"
+                    width={646}
+                    height={199}
+                    className="h-auto w-full max-w-[220px] object-contain"
+                  />
+                </div>
+                <div className="logo-card">
+                  <Image
+                    src="/supporters/omsa.png"
+                    alt="OMSA logo"
+                    width={3402}
+                    height={1624}
+                    className="h-auto w-full max-w-[220px] object-contain"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" className="py-20 md:py-28">
           <SectionHeading
             label="FAQ"
             title={
               <>
-                Clear answers to <AccentText>common questions</AccentText>.
+                Short answers for the <AccentText>important questions</AccentText>.
               </>
             }
-            description="Kept short so the page feels direct and easy to move through."
+            description="The page stays direct by keeping explanations clear, short, and easy to scan."
           />
 
-          <div className="mt-12 border-t border-white/8">
+          <div className="mt-12 rounded-[2rem] border border-white/10 bg-[rgba(10,14,25,0.76)] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.24)] md:p-8">
             <Accordion type="single" collapsible className="w-full">
               {faqItems.map((item, index) => (
                 <AccordionItem key={item.question} value={`item-${index}`} className="border-b border-white/8">
@@ -389,67 +466,24 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="start" className="py-20 md:py-32">
-          <div className="surface-panel px-6 py-12 text-center md:px-12 md:py-16">
-            <div className="mx-auto max-w-3xl">
-              <div className="eyebrow-label mx-auto">Get started today</div>
-              <h2 className="mt-6 text-4xl font-semibold tracking-tight text-white md:text-5xl">
-                Join the waitlist for <AccentText>early access</AccentText>.
+        <section id="start" className="py-20 md:py-28">
+          <div className="cta-panel">
+            <div className="mx-auto max-w-3xl text-center">
+              <div className="section-kicker mx-auto">Early access</div>
+              <h2 className="mt-6 text-4xl font-semibold tracking-tight text-white md:text-6xl">
+                Present the product like the app already feels: <AccentText>clean, modern, and credible</AccentText>.
               </h2>
               <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-                A cleaner, calmer way to track life with IBD starts with a simple sign-up.
+                Join the waitlist to receive launch updates and early access details for patients, clinicians, and supporters.
               </p>
               <button
                 onClick={() => setIsWaitlistOpen(true)}
-                className="accent-button mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition"
+                className="brand-button mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition"
               >
                 Join the waitlist
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
-          </div>
-        </section>
-
-        <section id="install" className="grid gap-16 py-20 md:py-32 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div className="surface-panel p-6 md:p-8">
-            <div className="rounded-[28px] border border-white/8 bg-black/10 p-6">
-              <Image
-                src="/app-screens/home-dashboard.png"
-                alt="MyIBDCompass install preview"
-                width={634}
-                height={1294}
-                className="mx-auto h-auto w-full max-w-[20rem]"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-10">
-            <SectionHeading
-              label="Install screen"
-              title={
-                <>
-                  A simple finish with a clear path to <AccentText>access</AccentText>.
-                </>
-              }
-              description="The page closes with a quiet install section and a direct next step instead of more noise."
-            />
-
-            <div className="space-y-6">
-              {installItems.map((item) => (
-                <div key={item.title} className="border-b border-white/8 pb-6">
-                  <h3 className="text-2xl font-semibold text-white">{item.title}</h3>
-                  <p className="mt-3 max-w-lg text-base leading-8 text-slate-300">{item.description}</p>
-                </div>
-              ))}
-            </div>
-
-            <button
-              onClick={() => setIsWaitlistOpen(true)}
-              className="accent-button inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium transition"
-            >
-              Join the waitlist
-              <ArrowRight className="h-4 w-4" />
-            </button>
           </div>
         </section>
       </main>

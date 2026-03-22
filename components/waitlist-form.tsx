@@ -64,13 +64,13 @@ export function WaitlistForm({ isOpen, onClose }: WaitlistFormProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="overflow-hidden border-white/10 bg-[#11171c]/95 text-white shadow-[0_24px_60px_rgba(0,0,0,0.24)] backdrop-blur-xl sm:max-w-[460px]">
+      <DialogContent className="overflow-hidden border-white/10 bg-[rgba(8,12,22,0.96)] text-white shadow-[0_24px_60px_rgba(0,0,0,0.3)] backdrop-blur-xl sm:max-w-[460px]">
         <div
           className="absolute inset-x-0 top-0 h-px"
-          style={{ background: "linear-gradient(90deg, transparent, rgba(212, 127, 83, 0.42), transparent)" }}
+          style={{ background: "linear-gradient(90deg, transparent, rgba(100, 91, 255, 0.52), transparent)" }}
         />
         <DialogHeader>
-          <DialogTitle className="text-center text-2xl font-bold text-white">Join the Waitlist</DialogTitle>
+          <DialogTitle className="text-center text-2xl font-semibold text-white">Join the Waitlist</DialogTitle>
           <DialogDescription className="text-center text-slate-400">
             Get launch updates and early access news for MyIBDCompass.
           </DialogDescription>
@@ -105,7 +105,7 @@ export function WaitlistForm({ isOpen, onClose }: WaitlistFormProps) {
               <SelectTrigger id="role" className="w-full border-white/10 bg-white/5 text-white">
                 <SelectValue placeholder="Select your role" />
               </SelectTrigger>
-              <SelectContent className="border-white/10 bg-slate-900 text-white">
+              <SelectContent className="border-white/10 bg-[#0c1322] text-white">
                 <SelectItem value="patient">Patient</SelectItem>
                 <SelectItem value="clinician">Clinician</SelectItem>
                 <SelectItem value="sponsor">Sponsor</SelectItem>
@@ -122,12 +122,12 @@ export function WaitlistForm({ isOpen, onClose }: WaitlistFormProps) {
               Thanks for joining! We'll keep you updated about the launch.
             </div>
           )}
-          <Button 
-            type="submit" 
+          <Button
+            type="submit"
             className={`w-full transition-all duration-200 ${
-              status === "success" 
-                ? "bg-emerald-500 hover:bg-emerald-400 text-white" 
-                : "!border !border-[#ddb18f]/35 !bg-[#d47f53] !text-[#1f120a] !shadow-[0_10px_24px_rgba(212,127,83,0.16)] hover:!bg-[#df9369]"
+              status === "success"
+                ? "bg-emerald-500 hover:bg-emerald-400 text-white"
+                : "!border !border-[rgba(137,130,255,0.4)] !bg-[linear-gradient(135deg,rgba(100,91,255,0.96),rgba(130,124,255,0.92))] !text-white !shadow-[0_18px_40px_rgba(100,91,255,0.24)] hover:!bg-[linear-gradient(135deg,rgba(112,104,255,1),rgba(145,140,255,0.96))]"
             }`}
             disabled={status === "submitting" || status === "success"}
           >
